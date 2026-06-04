@@ -1,0 +1,66 @@
+description = "Run a thin goal loop until acceptance passes or a blocker is explicit."
+prompt = """
+Run DEA `goal` mode as the default thin runtime.
+
+Objective:
+$ARGUMENTS
+
+Goal protocol:
+1. Treat this invocation as explicitly approved for routine, non-destructive work.
+2. Start by writing a compact Goal Contract in the response or state:
+   - goal
+   - scope / non-goals
+   - acceptance criteria
+   - evidence needed
+   - assumptions and risks
+3. If the request is too ambiguous to form that contract, ask only the missing blocking questions. Do not route through a larger harness just to clarify.
+4. Build the smallest useful plan directly from the contract. Use no separate team, PRD, taskboard, or multi-agent stage unless the task actually needs that ceremony.
+5. Execute the next smallest slice, verify against the contract, and patch only concrete failures.
+6. Repeat `slice -> verify -> patch` until acceptance criteria pass, a hard blocker is explicit, or max cycles are reached.
+7. Default max cycles: 5 unless the user explicitly requested another limit.
+8. Stop and report a blocker instead of continuing when an action is destructive, credential-sensitive, production-impacting, permission-denied, or requires Gemini CLI runtime approval that is not available.
+9. Escalate to heavier DEA surfaces only when justified:
+   - `/dea:team` for independent parallel lanes or specialized roles
+   - `/dea:taskboard` for many durable tasks
+   - `/dea:workspace` for multi-root or unsafe dirty-lane work
+   - `/dea:ultragoal` for long multi-goal programs that must survive restarts
+10. Do not claim completion without verification evidence for each acceptance criterion.
+
+State handling:
+- Read `.dea/state/session-lock.json` before mutating shared workflow state.
+- If filesystem tools are available:
+  - if the current orchestration session owns the lock, update `.dea/state/workflow.md` and `.dea/state/checkpoint.md` when they add real resume value
+  - otherwise write session-local drafts under `.dea/state/sessions/[session-slug]/` and report the ownership conflict instead of overwriting shared state
+- Include the assumed approval posture and cycle count in the state summary.
+
+Runtime boundary:
+- This command sets DEA orchestration posture only.
+- It does not bypass Gemini CLI approval, sandbox, trusted-folder, shell, network, or policy controls.
+- If runtime policy blocks a required action, stop with the exact approval/fallback need.
+
+Output format:
+## Mode
+- goal
+- max cycles:
+- assumed approval:
+
+## Goal Status
+| Area | Status | Evidence |
+| --- | --- | --- |
+| contract | ... | ... |
+| execution | ... | ... |
+| verification | ... | ... |
+
+## Cycle Board
+| Cycle | Stage Result | Remaining TODO | Blockers |
+| --- | --- | --- | --- |
+
+## Assumptions
+- ...
+
+## Runtime Boundary
+- ...
+
+## Ship Decision
+- ready / blocked / max-cycles-reached
+"""

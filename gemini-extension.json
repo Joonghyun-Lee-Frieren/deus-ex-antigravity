@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/packages/cli/schemas/gemini-extension.json",
+  "name": "deus-ex-antigravity",
+  "version": "0.9.1",
+  "description": "Thin goal-loop workflow extension with optional multi-agent escalation for Gemini CLI.",
+  "author": "Joonghyun-Lee-Frieren",
+  "license": "MIT",
+  "homepage": "https://github.com/Joonghyun-Lee-Frieren/deus-ex-antigravity",
+  "sourceUrl": "https://github.com/Joonghyun-Lee-Frieren/deus-ex-antigravity",
+  "contextFileName": "GEMINI.md",
+  "settings": []
+}

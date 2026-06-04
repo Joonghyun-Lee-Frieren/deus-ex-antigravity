@@ -1,0 +1,36 @@
+description = "Gracefully stop active autonomous workflow and produce resume-ready handoff."
+prompt = """
+Stop active DEA autonomous workflow.
+
+Context:
+$ARGUMENTS
+
+Protocol:
+1. Determine active mode/lifecycle state from context or `.dea/state/*` if available.
+2. Mark workflow as stopped (do not discard progress).
+3. Clear stale active-skill markers and cancellation drift:
+   - if no skill is actively running, clear stale `.dea/state/skill-active.*` markers
+   - emit/update a compact stop signal artifact so resume flow can detect intentional stop state
+4. Summarize completed work, open TODOs, blockers, taskboard status, current lane/subagent handoff, and next safe resume step.
+5. Read `.dea/state/session-lock.json` before persisting shared stop artifacts.
+6. If filesystem tools are available:
+   - if the current orchestration session owns the lock, update `.dea/state/checkpoint.md` and `.dea/state/cancel-signal.json`
+   - otherwise write `.dea/state/sessions/[session-slug]/checkpoint.md` and `.dea/state/sessions/[session-slug]/cancel-signal.json` instead of overwriting shared state
+
+Output format:
+## Lifecycle
+- status: stopped
+- active mode:
+
+## Progress Snapshot
+- completed:
+- in-flight:
+- open:
+- taskboard:
+- lane handoff:
+
+## Resume Plan
+1. ...
+2. ...
+3. ...
+"""

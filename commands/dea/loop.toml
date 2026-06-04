@@ -1,0 +1,27 @@
+description = "Run the next thin execute/verify/patch cycle until criteria pass or blockers are explicit."
+prompt = """
+Run DEA `loop` enforcement.
+
+Context:
+$ARGUMENTS
+
+Protocol:
+1. Read the current Goal Contract, acceptance criteria, and open backlog from prior outputs.
+2. Prefer the smallest direct cycle. Use `.dea/state/taskboard.md` only when a durable task ledger already exists.
+3. Build the next smallest ready slice.
+4. Execute one strict cycle: implement the slice -> verify against the contract -> patch only verified failures.
+5. Never declare done when an unresolved blocker, major item, open task, or missing evidence remains.
+6. Stop only when:
+   - all criteria pass (done),
+   - hard blocker exists (blocked),
+   - max cycles reached (escalate).
+7. Default max cycles: 3 for one invocation unless user overrides.
+8. Read `.dea/state/session-lock.json` before mutating shared workflow state.
+9. If filesystem tools are available:
+   - if the current orchestration session owns the lock, update `.dea/state/workflow.md`, `.dea/state/taskboard.md`, and `.dea/state/checkpoint.md`
+   - otherwise write session-local drafts under `.dea/state/sessions/[session-slug]/` and report the ownership conflict
+
+Response:
+- Keep it concise and operator-facing.
+- Include `Loop Status`, `Cycle Evidence`, `Remaining Backlog`, and `Next Command`.
+"""
